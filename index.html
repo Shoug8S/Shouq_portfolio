@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shouq Almahri — AI, Machine Learning & Data Science Portfolio</title>
+  <meta name="description" content="Personal AI & Technology Portfolio of Shouq Saeed Almahri — Computer Science Graduate specializing in Artificial Intelligence, Machine Learning, LLM Fine-Tuning, and Data Analysis." />
+
+  <!-- Fonts: Editorial Serif, Clean Sans, and Calligraphic Signature -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            signature: ['"Alex Brush"', 'cursive'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            charcoal: '#141414',
+            alabaster: '#FAF9F6',
+            paper: '#F2F0EB',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-primary: #FAF9F6;
+      --bg-secondary: #F2F0EB;
+      --text-primary: #0F0F0F;
+      --text-secondary: #525252;
+      --border-hairline: rgba(15, 15, 15, 0.12);
+    }
+
+    html.dark {
+      --bg-primary: #0A0A0A;
+      --bg-secondary: #121212;
+      --text-primary: #F5F5F3;
+      --text-secondary: #A3A3A3;
+      --border-hairline: rgba(245, 245, 243, 0.14);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .editorial-border {
+      border-color: var(--border-hairline);
+    }
+
+    .surface-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--text-primary);
+    }
+
+    /* Scroll reveal animations with reduced-motion respect */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print styling for Resume Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resume-printable, #resume-printable * {
+        visibility: visible;
+      }
+      #resume-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neutral-500 selection:text-white">
+
+  <!-- =====================================================================
+       SITE CONFIGURATION (Edit your LinkedIn / GitHub / Contact variables here)
+  ====================================================================== -->
+  <script>
+    const PROFILE_CONFIG = {
+      name: "Shouq Almahri",
+      fullName: "Shouq Saeed Almahri",
+      location: "Dammam, Saudi Arabia",
+      email: "shougalmhrie@gmail.com",
+      phone: "+966 58 086 4642",
+      linkedinUrl: "https://www.linkedin.com/in/shouq-almahri-378a7a357",
+      githubUrl: "https://github.com/shougalmhrie", // Replace with your exact GitHub username if different
+      portraitImageUrl: "" // Optional: paste path/URL to your B&W portrait photo (e.g., "./portrait.jpg")
+    };
+  </script>
+
+  <!-- =====================================================================
+       NAVIGATION BAR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#FAF9F6]/85 dark:bg-[#0A0A0A]/85 border-b editorial-border transition-colors">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#home" class="flex items-center gap-3 group" aria-label="Shouq Almahri Home">
+        <svg viewBox="0 0 120 80" class="w-11 h-8 text-current" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="12" y="62" font-family="'Cormorant Garamond', Georgia, serif" font-size="64" font-weight="400" fill="currentColor" letter-spacing="-4">S</text>
+          <text x="46" y="62" font-family="'Cormorant Garamond', Georgia, serif" font-size="64" font-weight="400" fill="currentColor">A</text>
+          <line x1="44" y1="42" x2="94" y2="54" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <span class="hidden sm:inline-block font-serif text-lg tracking-wide">Shouq Almahri</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-400">
+        <a href="#home" class="nav-link hover:text-black dark:hover:text-white transition-colors">Home</a>
+        <a href="#about" class="nav-link hover:text-black dark:hover:text-white transition-colors">About</a>
+        <a href="#projects" class="nav-link hover:text-black dark:hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="nav-link hover:text-black dark:hover:text-white transition-colors">Skills</a>
+        <a href="#experience" class="nav-link hover:text-black dark:hover:text-white transition-colors">Experience</a>
+        <a href="#education" class="nav-link hover:text-black dark:hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="nav-link hover:text-black dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle, Resume Modal & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme"
+          class="p-2.5 rounded-full border editorial-border hover:border-black dark:hover:border-white transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button onclick="openResumeModal()" type="button"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.16em] border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black hover:opacity-85 transition-opacity">
+          <span>Resume</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2.5 border editorial-border">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t editorial-border bg-[#FAF9F6] dark:bg-[#0A0A0A] px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3 text-xs uppercase tracking-[0.18em]">
+        <a href="#home" class="mobile-nav-link py-1.5">Home</a>
+        <a href="#about" class="mobile-nav-link py-1.5">About</a>
+        <a href="#projects" class="mobile-nav-link py-1.5">Projects</a>
+        <a href="#skills" class="mobile-nav-link py-1.5">Skills</a>
+        <a href="#experience" class="mobile-nav-link py-1.5">Experience</a>
+        <a href="#education" class="mobile-nav-link py-1.5">Education</a>
+        <a href="#contact" class="mobile-nav-link py-1.5">Contact</a>
+      </div>
+      <div class="pt-3 border-t editorial-border">
+        <button onclick="openResumeModal()" type="button"
+          class="w-full py-2.5 text-xs uppercase tracking-[0.18em] bg-black text-white dark:bg-white dark:text-black">
+          View Formatted CV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+  ====================================================================== -->
+  <section id="home" class="relative border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 space-y-8 reveal">
+        <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">
+          <span class="w-8 h-[1px] bg-current"></span>
+          <span>Computer Science Graduate &middot; AI & DATA SYSTEMs </span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight leading-[1.04]">
+          Shouq<br />
+          <span class="italic font-normal">Almahri</span>
+        </h1>
+
+        <p class="font-serif text-2xl sm:text-3xl text-neutral-700 dark:text-neutral-300 leading-snug max-w-2xl">
+          Designing intelligent systems, applied machine learning models, and data-driven solutions grounded in rigorous empirical analysis.
+        </p>
+
+        <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
+          Focused on practical Artificial Intelligence, deep learning architectures, LLM fine-tuning, and statistical anomaly detection—bridging research methodology with real-world operational systems.
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects"
+            class="px-7 py-3.5 text-xs uppercase tracking-[0.18em] bg-black text-white dark:bg-white dark:text-black hover:opacity-85 transition-opacity">
+            View My Work
+          </a>
+          <a href="#contact"
+            class="px-7 py-3.5 text-xs uppercase tracking-[0.18em] border editorial-border hover:border-black dark:hover:border-white transition-colors">
+            Contact Me
+          </a>
+        </div>
+
+        <!-- Verified Social & Direct Links -->
+        <div class="flex items-center gap-6 pt-4 text-xs uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400">
+          <a id="hero-linkedin" href="https://www.linkedin.com/in/shouq-almahri-378a7a357" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- <a id="hero-github" href="https://github.com/shougalmhrie" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>GitHub</span>  
+          </a>-->
+          <a href="mailto:shougalmhrie@gmail.com"
+            class="inline-flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Email</span>
+          </a>
+          <a
+            class="inline-flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+            <span>Dammam, Saudi Arabia</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual Column: Signature Monogram Emblem & Portrait Frame -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center reveal">
+        <div class="relative w-full max-w-[360px] aspect-square rounded-full bg-white text-[#0A0A0A] border editorial-border shadow-sm flex flex-col items-center justify-center p-8 overflow-hidden">
+          <!-- Custom SA Monogram + Calligraphic Shouq Almahri Signature -->
+          <div id="monogram-view" class="flex flex-col items-center justify-center w-full h-full select-none">
+            <svg viewBox="0 0 320 260" class="w-full h-auto max-w-[270px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SA Monogram and Shouq Almahri Signature">
+              <!-- Interlocking Serif SA -->
+              <text x="64" y="148" font-family="'Cormorant Garamond', Georgia, serif" font-size="146" font-weight="400" fill="#0A0A0A">S</text>
+              <text x="142" y="148" font-family="'Cormorant Garamond', Georgia, serif" font-size="146" font-weight="400" fill="#0A0A0A">A</text>
+              <!-- Diagonal Crossbar Accent -->
+              <line x1="138" y1="98" x2="246" y2="128" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Calligraphic Signature -->
+              <text x="160" y="216" text-anchor="middle" font-family="'Alex Brush', cursive" font-size="48" fill="#0A0A0A">
+                Shouq Almahri
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ABOUT ME SECTION
+  ====================================================================== -->
+  <section id="about" class="py-24 border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3">01 / Profile</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal">About Me</h2>
+      </div>
+
+      <div class="lg:col-span-8 space-y-6 text-neutral-700 dark:text-neutral-300 leading-relaxed reveal">
+        <p class="text-lg sm:text-xl font-serif text-black dark:text-white leading-relaxed">
+          I am a Computer Science graduate from Imam Abdulrahman Bin Faisal University (Second Class Honors, GPA 4.35/5) with practical experience across Artificial Intelligence, machine learning, data analysis, and software development.
+        </p>
+        <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+          My work centers on building reliable, measurable technical solutions—from developing real-time EEG seizure prediction models with EEGNet-LSTM and fine-tuning large language models (Qwen2.5-7B with LoRA) for multilingual misinformation detection, to engineering automated SQLite and Python anomaly detection pipelines for operational data.
+        </p>
+        <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+          Whether analyzing complex datasets, evaluating computer vision pipelines, or presenting technical findings at forums such as WiDS Dhahran @ KFUPM, I focus on clarity, empirical rigor, and practical impact.
+        </p>
+
+        <!-- Key Facts Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t editorial-border">
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-neutral-500">Degree</span>
+            <span class="font-serif text-xl text-black dark:text-white">B.Sc. Computer Science</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-neutral-500">Academic Standing</span>
+            <span class="font-serif text-xl text-black dark:text-white">4.35 / 5.00 GPA</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-neutral-500">Core Focus</span>
+            <span class="font-serif text-xl text-black dark:text-white">AI, ML &amp; Data</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.18em] text-neutral-500">Languages</span>
+            <span class="font-serif text-xl text-black dark:text-white">Arabic &amp; English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FEATURED PROJECTS SECTION
+  ====================================================================== -->
+  <section id="projects" class="py-24 border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3">02 / Selected Work</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.15em]" id="project-filters">
+          <button data-filter="all" class="filter-btn px-4 py-2 border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black transition-colors">
+            All (6)
+          </button>
+          <button data-filter="ai" class="filter-btn px-4 py-2 border editorial-border hover:border-black dark:hover:border-white transition-colors">
+            AI &amp; Deep Learning
+          </button>
+          <button data-filter="data" class="filter-btn px-4 py-2 border editorial-border hover:border-black dark:hover:border-white transition-colors">
+            Data &amp; Systems
+          </button>
+          <button data-filter="research" class="filter-btn px-4 py-2 border editorial-border hover:border-black dark:hover:border-white transition-colors">
+            Vision &amp; Research
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Populated dynamically from verified CV data -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TECHNICAL SKILLS SECTION
+  ====================================================================== -->
+  <section id="skills" class="py-24 border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3">03 / Capabilities</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <!-- Programming Languages & Web -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Programming &amp; Web</h3>
+            <i data-lucide="code-2" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">Python</span>
+            <span class="px-3 py-1 text-xs border editorial-border">SQL</span>
+            <span class="px-3 py-1 text-xs border editorial-border">JavaScript</span>
+            <span class="px-3 py-1 text-xs border editorial-border">HTML</span>
+            <span class="px-3 py-1 text-xs border editorial-border">CSS</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Java</span>
+            <span class="px-3 py-1 text-xs border editorial-border">C++</span>
+            <span class="px-3 py-1 text-xs border editorial-border">PHP</span>
+            <span class="px-3 py-1 text-xs border editorial-border">REST API Integration</span>
+          </div>
+        </div>
+
+        <!-- Artificial Intelligence -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Artificial Intelligence</h3>
+            <i data-lucide="cpu" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">Deep Learning</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Natural Language Processing (NLP)</span>
+            <span class="px-3 py-1 text-xs border editorial-border">LLM Fine-Tuning (LoRA)</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Image Processing</span>
+            <span class="px-3 py-1 text-xs border editorial-border">OpenCV</span>
+          </div>
+        </div>
+
+        <!-- Machine Learning -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Machine Learning</h3>
+            <i data-lucide="layers" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">Machine Learning</span>
+            <span class="px-3 py-1 text-xs border editorial-border">PyTorch</span>
+            <span class="px-3 py-1 text-xs border editorial-border">TensorFlow</span>
+            <span class="px-3 py-1 text-xs border editorial-border">scikit-learn</span>
+            <span class="px-3 py-1 text-xs border editorial-border">EEGNet-LSTM &amp; CNN-LSTM</span>
+          </div>
+        </div>
+
+        <!-- Data Analysis -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Data Analysis</h3>
+            <i data-lucide="bar-chart-2" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">Data Analysis</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Data Cleaning</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Statistical Analysis</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Anomaly Detection (Z-Score)</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Pandas</span>
+            <span class="px-3 py-1 text-xs border editorial-border">NumPy</span>
+          </div>
+        </div>
+
+        <!-- Databases & Spreadsheets -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Databases</h3>
+            <i data-lucide="database" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">SQL</span>
+            <span class="px-3 py-1 text-xs border editorial-border">SQLite</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Microsoft Excel</span>
+          </div>
+        </div>
+
+        <!-- Development Tools -->
+        <div class="surface-card p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Development Tools</h3>
+            <i data-lucide="terminal" class="w-4 h-4 text-neutral-500"></i>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 text-xs border editorial-border">Git</span>
+            <span class="px-3 py-1 text-xs border editorial-border">GitHub</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Linux</span>
+            <span class="px-3 py-1 text-xs border editorial-border">VS Code</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Figma</span>
+            <span class="px-3 py-1 text-xs border editorial-border">Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       EXPERIENCE & ACTIVITIES SECTION
+  ====================================================================== -->
+  <section id="experience" class="py-24 border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3">04 / Experience</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal">Experience &amp; Activities</h2>
+      </div>
+
+      <div class="lg:col-span-8 space-y-12 reveal">
+        <!-- COOP Experience -->
+        <div class="border-l editorial-border pl-7 relative">
+          <span class="w-2.5 h-2.5 rounded-full bg-black dark:bg-white absolute -left-[5.5px] top-1.5"></span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+            <h3 class="font-serif text-2xl sm:text-3xl">COOP Trainee, Data Analysis</h3>
+            <span class="text-xs uppercase tracking-[0.16em] text-neutral-500">Jul 2026 &ndash; Aug 2026</span>
+          </div>
+          <p class="text-xs uppercase tracking-[0.16em] text-neutral-500 mb-4">Saudi Arabia</p>
+          <ul class="space-y-2.5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 list-disc pl-5">
+            <li>Built a Python-based fuel monitoring system integrating Excel data, an SQLite database, data analysis, and a web-based interface.</li>
+            <li>Processed and analyzed operational data (consumption, quota usage, variance, historical patterns) to identify unusual behavior.</li>
+            <li>Applied statistical and rule-based anomaly detection, including Z-score analysis, and handled confidential company data under data-protection restrictions.</li>
+          </ul>
+        </div>
+
+        <!-- Technical Presentations & Hackathons -->
+        <div class="border-l editorial-border pl-7 relative space-y-6">
+          <span class="w-2.5 h-2.5 rounded-full bg-neutral-400 dark:bg-neutral-600 absolute -left-[5.5px] top-1.5"></span>
+          <div>
+            <h3 class="font-serif text-2xl">Technical Presentations &amp; Competitions</h3>
+            <p class="text-xs uppercase tracking-[0.16em] text-neutral-500 mt-1">Verified Academic &amp; Industry Engagement</p>
+          </div>
+
+          <div class="divide-y editorial-border border-t border-b editorial-border">
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-medium text-sm sm:text-base">Speaker / Presenter — WiDS Dhahran @ KFUPM</p>
+                <p class="text-xs text-neutral-500">Presented the Pre-Cue real-time seizure prediction system</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.16em] text-neutral-500">2026</span>
+            </div>
+
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-medium text-sm sm:text-base">Participant — University AI X IDEA Hackathon</p>
+                <p class="text-xs text-neutral-500">Applied AI ideation and rapid technical prototyping</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.16em] text-neutral-500">2026</span>
+            </div>
+
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-medium text-sm sm:text-base">Participant — Aramco Consulting Championship</p>
+                <p class="text-xs text-neutral-500">Analytical problem-solving and structured case evaluation</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.16em] text-neutral-500">2025</span>
+            </div>
+
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-medium text-sm sm:text-base">Competitive Programming Training Camps (Two Camps)</p>
+                <p class="text-xs text-neutral-500">Algorithmic problem-solving and data structures training</p>
+              </div>
+              <span class="text-xs uppercase tracking-[0.16em] text-neutral-500">2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       EDUCATION & CERTIFICATIONS SECTION
+  ====================================================================== -->
+  <section id="education" class="py-24 border-b editorial-border">
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-4 reveal">
+        <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3">05 / Credentials</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-normal">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="lg:col-span-8 space-y-10 reveal">
+        <!-- University Degree -->
+        <div class="surface-card p-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">2022 &ndash; 2026</span>
+            <span class="px-3 py-1 text-xs border editorial-border">GPA: 4.35 / 5 &middot; Second Class Honors</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl mb-2">Bachelor of Science in Computer Science</h3>
+          <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
+            Imam Abdulrahman Bin Faisal University &mdash; Dammam, Saudi Arabia
+          </p>
+        </div>
+
+        <!-- Certification -->
+        <div class="surface-card p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-[0.18em] text-neutral-500 block mb-1">Verified Certification</span>
+            <h3 class="font-serif text-2xl">IBM Artificial Intelligence Certification</h3>
+          </div>
+          <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT SECTION
+  ====================================================================== -->
+  <section id="contact" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400">06 / Contact</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-tight">
+            Let&rsquo;s build intelligent, data-driven solutions.
+          </h2>
+          <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-lg">
+            Open to opportunities in AI Engineering, Machine Learning, AI Agent Development, and Data Science &amp; Analytics. Feel free to reach out directly via email or LinkedIn.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 surface-card p-8 sm:p-10 space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between py-3 border-b editorial-border">
+              <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">Email</span>
+              <div class="flex items-center gap-3">
+                <a href="mailto:shougalmhrie@gmail.com" class="text-sm sm:text-base hover:underline">shougalmhrie@gmail.com</a>
+                <button onclick="copyEmail()" type="button" aria-label="Copy email address"
+                  class="p-1.5 border editorial-border hover:border-black dark:hover:border-white transition-colors" title="Copy Email">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-3 border-b editorial-border">
+              <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">LinkedIn</span>
+              <a id="contact-linkedin" href="https://www.linkedin.com/in/shouq-almahri-378a7a357" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm sm:text-base hover:underline">
+                <span>linkedin.com/in/shougalmhrie</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between py-3 border-b editorial-border">
+              <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">Location</span>
+              <span class="text-sm sm:text-base">Dammam, Saudi Arabia</span>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="mailto:shougalmhrie@gmail.com"
+              class="px-6 py-3 text-xs uppercase tracking-[0.18em] bg-black text-white dark:bg-white dark:text-black hover:opacity-85 transition-opacity">
+              Send an Email
+            </a>
+            <button onclick="openResumeModal()" type="button"
+              class="px-6 py-3 text-xs uppercase tracking-[0.18em] border editorial-border hover:border-black dark:hover:border-white transition-colors">
+              Open Printable CV
+            </button>
+          </div>
+          <p id="copy-feedback" class="hidden text-xs text-neutral-500">Email copied to clipboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="border-t editorial-border py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs uppercase tracking-[0.16em] text-neutral-500">
+      <span>&copy; 2026 Shouq Saeed Almahri. All rights reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="#home" class="hover:text-black dark:hover:text-white transition-colors">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#FAF9F6] dark:bg-[#111111] border editorial-border p-7 sm:p-10 shadow-2xl">
+      <button onclick="closeProjectModal()" type="button" aria-label="Close modal"
+        class="absolute top-6 right-6 p-2 border editorial-border hover:border-black dark:hover:border-white transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="modal-body" class="space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       RESUME / CV MODAL (PRINTABLE)
+  ====================================================================== -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-white text-[#0F0F0F] border border-neutral-300 p-8 sm:p-12 shadow-2xl">
+      <div class="no-print flex items-center justify-between pb-6 mb-6 border-b border-neutral-200">
+        <span class="text-xs uppercase tracking-[0.18em] text-neutral-500">Curriculum Vitae &mdash; Verified Record</span>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.16em] bg-black text-white hover:opacity-85">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / Save PDF</span>
+          </button>
+          <button onclick="closeResumeModal()" type="button" aria-label="Close CV modal"
+            class="p-2 border border-neutral-300 hover:border-black">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="resume-printable" class="space-y-6 text-sm leading-relaxed">
+        <div class="border-b border-neutral-900 pb-4">
+          <h2 class="font-serif text-3xl font-semibold tracking-tight">Shouq Saeed Almahri</h2>
+          <p class="text-xs text-neutral-600 mt-1">
+            Dammam, Saudi Arabia &middot; +966 58 086 4642 &middot; shougalmhrie@gmail.com &middot; linkedin.com/in/shougalmhrie &middot; Saudi National
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] border-b border-neutral-300 pb-1 mb-2">Professional Summary</h3>
+          <p class="text-neutral-800">
+            Computer Science graduate with hands-on experience across AI, data analysis, and software development. Skilled in Python and SQL, building machine learning and LLM solutions, analyzing operational data, and developing web-based interfaces. Strong analytical and problem-solving skills, clear communication, and a record of presenting technical work, including at WiDS Dhahran @ KFUPM.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] border-b border-neutral-300 pb-1 mb-2">Education</h3>
+          <div class="flex justify-between font-medium">
+            <span>Bachelor of Science in Computer Science, Imam Abdulrahman Bin Faisal University</span>
+            <span>2022 &ndash; 2026</span>
+          </div>
+          <p class="text-neutral-700">Dammam, Saudi Arabia &middot; GPA: 4.35/5, Second Class Honors</p>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] border-b border-neutral-300 pb-1 mb-2">Experience</h3>
+          <div class="flex justify-between font-medium">
+            <span>COOP Trainee, Data Analysis &mdash; Saudi Arabia</span>
+            <span>Jul 2026 &ndash; Aug 2026</span>
+          </div>
+          <ul class="list-disc pl-5 mt-1 space-y-1 text-neutral-800">
+            <li>Built a Python-based fuel monitoring system integrating Excel data, an SQLite database, data analysis, and a web-based interface.</li>
+            <li>Processed and analyzed operational data (consumption, quota usage, variance, historical patterns) to identify unusual behavior.</li>
+            <li>Applied statistical and rule-based anomaly detection, including Z-score analysis, and handled confidential company data under data-protection restrictions.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] border-b border-neutral-300 pb-1 mb-2">Projects</h3>
+          <ul class="space-y-2 text-neutral-800">
+            <li><strong>Pre-Cue: Real-Time Seizure Prediction System (EEGNet-LSTM):</strong> Achieved 93% sensitivity, 1.08 false alarms/hour, and 0.72 AUC-ROC in simulated real-time EEG evaluation; presented at WiDS Dhahran @ KFUPM (2026).</li>
+            <li><strong>Multilingual Fake News Detection:</strong> Compared SVM, Logistic Regression, mBERT, and Qwen2.5-7B fine-tuned with LoRA on PolyglotFakeFacts (18 languages), reaching F1 scores of 99.49% (Qwen2.5-7B + LoRA), 98.7% (SVM), 98.5% (mBERT), and 96% (Logistic Regression).</li>
+            <li><strong>Chest X-Ray Image Enhancement (Team):</strong> Compared six enhancement techniques including CLAHE and a proposed CLAHE-Median-Sharpening pipeline in Python/OpenCV using PSNR, SSIM, Entropy, and EME.</li>
+            <li><strong>Patient Data Analysis and Classification:</strong> Cleaned a public liver disease dataset with Pandas/NumPy and evaluated Logistic Regression, Decision Tree, and Random Forest.</li>
+            <li><strong>AI in Software Defect Prediction: Systematic Literature Review:</strong> Reviewed 2021&ndash;2025 research using PRISMA, identifying gaps in explainability, generalization, data imbalance, and cost.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] border-b border-neutral-300 pb-1 mb-2">Certifications &amp; Achievements</h3>
+          <p class="text-neutral-800">
+            WiDS Dhahran @ KFUPM Presenter (2026) &middot; AI X IDEA Hackathon Participant (2026) &middot; Aramco Consulting Championship Participant (2025) &middot; IBM Artificial Intelligence Certification (2025) &middot; Competitive Programming Training Camps &times;2 (2023)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & VERIFIED PROJECT DATA
+  ====================================================================== -->
+  <script>
+    // Apply configured profile URLs and optional portrait image
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('hero-linkedin').href = PROFILE_CONFIG.linkedinUrl;
+      document.getElementById('contact-linkedin').href = PROFILE_CONFIG.linkedinUrl;
+     // document.getElementById('hero-github').href = PROFILE_CONFIG.githubUrl;
+
+      if (PROFILE_CONFIG.portraitImageUrl) {
+        const img = document.getElementById('portrait-img');
+        img.src = PROFILE_CONFIG.portraitImageUrl;
+        img.classList.remove('hidden');
+        document.getElementById('portrait-placeholder-content').classList.add('hidden');
+      }
+    });
+
+    // Verified Projects Dataset (Strictly derived from Shouq Almahri's CV)
+    const PROJECTS = [
+      {
+        id: "pre-cue",
+        title: "Pre-Cue: Real-Time Seizure Prediction System",
+        category: "ai",
+        categoryLabel: "Biomedical Deep Learning",
+        year: "2026",
+        status: "Completed & Presented at WiDS Dhahran @ KFUPM",
+        summary: "Real-time epileptic seizure prediction pipeline transitioning from CNN-LSTM to a compact EEGNet-LSTM architecture evaluated in a simulated real-time environment.",
+        metrics: ["93% Sensitivity", "1.08 False Alarms / hr", "0.72 AUC-ROC"],
+        technologies: ["Python", "PyTorch / Deep Learning", "EEGNet-LSTM", "CNN-LSTM", "EEG Signal Processing"],
+        contributions: [
+          "Engineered and evaluated seizure prediction architectures on EEG time-series data, migrating from CNN-LSTM to EEGNet-LSTM for real-time simulation efficiency.",
+          "Benchmarked clinical reliability across sensitivity, false alarm rate per hour, and AUC-ROC metrics.",
+          "Presented the architecture and empirical findings at Women in Data Science (WiDS) Dhahran @ KFUPM (2026)."
+        ]
+      },
+      {
+        id: "multilingual-fake-news",
+        title: "Multilingual Fake News Detection (LLM + LoRA)",
+        category: "ai",
+        categoryLabel: "NLP & Large Language Models",
+        year: "2026",
+        status: "Completed",
+        summary: "Comparative study of classical ML, multilingual transformers, and parameter-efficient fine-tuned LLMs on an 18-language misinformation dataset (PolyglotFakeFacts).",
+        metrics: ["99.49% F1 (Qwen2.5-7B + LoRA)", "98.7% F1 (SVM)", "98.5% F1 (mBERT)", "96% F1 (Logistic Regression)"],
+        technologies: ["Python", "Qwen2.5-7B", "LoRA Fine-Tuning", "mBERT", "SVM", "Logistic Regression", "scikit-learn"],
+        contributions: [
+          "Evaluated four distinct modeling paradigms across a previously unused 18-language dataset (PolyglotFakeFacts).",
+          "Fine-tuned Qwen2.5-7B using Low-Rank Adaptation (LoRA) and benchmarked against mBERT, Support Vector Machines, and Logistic Regression.",
+          "Achieved a top F1-score of 99.49% with Qwen2.5-7B + LoRA while analyzing precision-recall trade-offs across languages."
+        ]
+      },
+      {
+        id: "fuel-monitoring",
+        title: "Operational Fuel Monitoring & Anomaly Detection System",
+        category: "data",
+        categoryLabel: "Data Engineering & Analytics (COOP)",
+        year: "2026",
+        status: "Completed (COOP Training)",
+        summary: "End-to-end Python system integrating Excel ingestion, SQLite storage, Z-score statistical anomaly detection, and a web-based monitoring interface.",
+        metrics: ["Excel → SQLite Pipeline", "Z-Score & Rule-Based Detection", "Web Monitoring UI"],
+        technologies: ["Python", "SQLite", "SQL", "Pandas", "Statistical Analysis", "HTML / CSS / JS", "Excel"],
+        contributions: [
+          "Architected a Python pipeline ingesting operational Excel records into a structured SQLite database paired with a web-based interface.",
+          "Analyzed consumption, quota usage, variance, and historical usage patterns to flag abnormal behavior.",
+          "Implemented statistical Z-score and rule-based anomaly detection while strictly adhering to company data-protection restrictions."
+        ]
+      },
+      {
+        id: "chest-xray",
+        title: "Chest X-Ray Image Enhancement Pipeline",
+        category: "research",
+        categoryLabel: "Computer Vision & Image Processing",
+        year: "2026",
+        status: "Completed (Course Team Project)",
+        summary: "Quantitative comparison of six medical image enhancement methods, including CLAHE and a proposed CLAHE-Median-Sharpening pipeline.",
+        metrics: ["6 Techniques Benchmarked", "PSNR & SSIM Evaluated", "Entropy & EME Metrics"],
+        technologies: ["Python", "OpenCV", "NumPy", "CLAHE", "Spatial Filtering"],
+        contributions: [
+          "Implemented and compared six enhancement techniques in Python with OpenCV, including CLAHE and a custom CLAHE-Median-Sharpening sequence.",
+          "Assessed visual quality and structural preservation quantitatively using PSNR, SSIM, Entropy, and EME."
+        ]
+      },
+      {
+        id: "liver-disease",
+        title: "Patient Data Analysis & Clinical Classification",
+        category: "data",
+        categoryLabel: "Healthcare Data Science",
+        year: "2025",
+        status: "Completed (Course Project)",
+        summary: "Data preprocessing and supervised machine learning evaluation on a public liver disease dataset.",
+        metrics: ["Accuracy, Precision, Recall & F1", "3 Classifiers Benchmarked"],
+        technologies: ["Python", "Pandas", "NumPy", "scikit-learn", "Random Forest", "Decision Tree", "Logistic Regression"],
+        contributions: [
+          "Cleaned, validated, and prepared a public clinical liver disease dataset using Pandas and NumPy.",
+          "Trained and compared Logistic Regression, Decision Tree, and Random Forest classifiers across accuracy, precision, recall, and F1-score."
+        ]
+      },
+      {
+        id: "defect-prediction-slr",
+        title: "AI in Software Defect Prediction: PRISMA Review",
+        category: "research",
+        categoryLabel: "Systematic Literature Review",
+        year: "2025",
+        status: "Completed",
+        summary: "Systematic review of AI-driven software defect prediction studies published between 2021 and 2025 following PRISMA guidelines.",
+        metrics: ["2021–2025 Literature Scope", "PRISMA Methodology"],
+        technologies: ["PRISMA Framework", "AI / ML Evaluation", "Research Synthesis"],
+        contributions: [
+          "Conducted a structured PRISMA literature review spanning five years (2021–2025) of AI-based software defect prediction research.",
+          "Synthesized recurring open challenges in model explainability, cross-project generalization, class imbalance, and operational cost."
+        ]
+      }
+    ];
+
+    // Render Project Cards
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map((project, idx) => `
+        <article onclick="openProjectModal('${project.id}')"
+          class="surface-card p-8 flex flex-col justify-between cursor-pointer group">
+          <div class="space-y-5">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400">
+              <span>0${idx + 1} &middot; ${project.categoryLabel}</span>
+              <span>${project.year}</span>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-normal group-hover:underline underline-offset-4">
+              ${project.title}
+            </h3>
+
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              ${project.summary}
+            </p>
+
+            <!-- Documented Metrics / Highlights -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${project.metrics.map(m => `
+                <span class="px-2.5 py-1 text-[11px] font-medium bg-black/5 dark:bg-white/10 border editorial-border">
+                  ${m}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t editorial-border flex items-center justify-between">
+            <div class="flex flex-wrap gap-2 text-[11px] text-neutral-500">
+              ${project.technologies.slice(0, 3).join(' &middot; ')}
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs uppercase tracking-[0.16em] font-medium">
+              <span>Details</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white');
+          b.classList.add('editorial-border');
+        });
+        btn.classList.add('bg-black', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-black', 'dark:border-white');
+        btn.classList.remove('editorial-border');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Project Modal
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = `
+        <div class="space-y-2 pr-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-neutral-500">${project.categoryLabel} &middot; ${project.year}</p>
+          <h3 class="font-serif text-3xl sm:text-4xl font-normal">${project.title}</h3>
+          <p class="text-xs uppercase tracking-[0.16em] text-neutral-500 pt-1">Status: ${project.status}</p>
+        </div>
+
+        <p class="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          ${project.summary}
+        </p>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-neutral-500 mb-3">Documented Outcomes &amp; Scope</h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.metrics.map(m => `
+              <span class="px-3 py-1.5 text-xs font-medium border editorial-border bg-black/5 dark:bg-white/5">${m}</span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-neutral-500 mb-3">Role &amp; Technical Contributions</h4>
+          <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 list-disc pl-5">
+            ${project.contributions.map(c => `<li>${c}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-neutral-500 mb-3">Technologies &amp; Methods</h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.technologies.map(t => `
+              <span class="px-3 py-1 text-xs border editorial-border">${t}</span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Resume Modal
+    function openResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals on Escape or backdrop click
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeResumeModal();
+      }
+    });
+
+    ['project-modal', 'resume-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          closeProjectModal();
+          closeResumeModal();
+        }
+      });
+    });
+
+    // Hero Frame Switcher (Monogram vs Portrait Placeholder)
+    function setHeroFrame(mode) {
+      const monogram = document.getElementById('monogram-view');
+      const portrait = document.getElementById('portrait-view');
+      const btnM = document.getElementById('btn-show-monogram');
+      const btnP = document.getElementById('btn-show-portrait');
+
+      if (mode === 'monogram') {
+        monogram.classList.remove('hidden');
+        portrait.classList.add('hidden');
+        portrait.classList.remove('flex');
+        btnM.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+        btnM.classList.remove('editorial-border');
+        btnP.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+        btnP.classList.add('editorial-border');
+      } else {
+        monogram.classList.add('hidden');
+        portrait.classList.remove('hidden');
+        portrait.classList.add('flex');
+        btnP.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+        btnP.classList.remove('editorial-border');
+        btnM.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
+        btnM.classList.add('editorial-border');
+      }
+    }
+
+    // Theme Toggle with localStorage persistence (Default: Dark Mode)
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('shouq-portfolio-theme');
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    } else {
+      htmlEl.classList.add('dark');
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('shouq-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Copy Email Helper
+    function copyEmail() {
+      navigator.clipboard.writeText(PROFILE_CONFIG.email);
+      const feedback = document.getElementById('copy-feedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 2500);
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Initial Render
+    renderProjects('all');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
